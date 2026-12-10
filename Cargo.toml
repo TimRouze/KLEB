@@ -7,9 +7,12 @@ edition = "2021"
 
 [dependencies]
 #bit-vec = { git = "https://github.com/TimRouze/bit-vec.git" }
-bit-vec = {path = "../bit-vec/"}
+#bit-vec = {path = "../bit-vec/"}
 ahash = "0.8.6"
-#bit-vec = "0.6.3"
+# Only used by the legacy BloomFilter in src/bloom.rs (no longer used by main).
+bit-vec = "0.6.3"
+# Patched fork of superbloom 0.1.0 (AGPL-3.0): canonical s-mers + raw bit access.
+superbloom = { path = "vendor/superbloom" }
 clap = { version = "4.4.7", features = ["derive"] }
 csv = "1.3.0"
 lock_api = "0.4.10"

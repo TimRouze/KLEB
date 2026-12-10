@@ -1,0 +1,4 @@
+[build]
+# Required by simd-minimizers (superbloom dependency): enables AVX2/NEON.
+# Binaries built this way only run on CPUs with the same instruction set as the build machine.
+rustflags = ["-C", "target-cpu=native"]
